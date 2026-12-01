@@ -171,3 +171,7 @@ Tests are offline and fast (detector mocked, no data needed): `uv run pytest`. T
 ## Licence
 
 MIT, Copyright (c) 2026 Emilio Gappa. See [LICENSE](LICENSE).
+
+---
+
+Built and maintained by [Emilio Gappa](https://gappa.me) · [LinkedIn](https://www.linkedin.com/in/emiliogappa/)
