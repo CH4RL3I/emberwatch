@@ -151,8 +151,13 @@ def summarise(clips, cfg: AlertConfig, level: Level = Level.WARNING) -> dict:
     }
     tot_ep, tot_h = 0, 0.0
     for k, cl in negs.items():
-        ep = sum(sum(1 for _, lv in replay(c["dets"], cfg)[2] if lv >= level) for c in cl)
-        # count only crossings that start an episode (upward crossings into >= level)
+        ep = 0
+        for c in cl:
+            _, levels, _ = replay(c["dets"], cfg)
+            previous = [Level.CLEAR, *levels]
+            ep += sum(
+                prev < level <= current for prev, current in zip(previous, levels, strict=False)
+            )
         hours = len(cl) * N_FRAMES / SIM_FPS / 3600
         out[f"fa_per_hour_{k}"] = ep / hours if hours else None
         tot_ep, tot_h = tot_ep + ep, tot_h + hours
